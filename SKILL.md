@@ -27,7 +27,7 @@ python3 /path/to/layout.py --root . extend features ablation --condition baselin
 python3 /path/to/layout.py --root . audit
 ```
 
-With an active `$forceps` session, use `layout` on its pinned server and workspace to run this helper remotely. For figures in this task, use the same session and its `plot` command with the project interpreter.
+In a workspace opened with Forceps, automatically apply this skill to research and experiment tasks, including follow-ups. Use `layout` on its pinned server and workspace to run this helper remotely. For figures in this task, use the same session and its `plot` command with the project interpreter.
 
 Use `method NAME` for shared code, `experiment NAME` for an experiment, `output NAME` for results, and `features NAME` for reusable arrays. The two output areas accept an optional model or condition. Use `data` and `configs` only as needed.
 
@@ -37,7 +37,7 @@ After changing the layout or generating new artifacts, run `audit` in the projec
 
 - Write results to `outputs/<experiment>/`. Add subdirectories only for models or conditions that the experiment actually compares. Retain the records behind each summary, along with the sample details, conditions, and evaluation criteria needed to interpret them.
 - Prefer CSV for tables. Use JSON or JSONL for other structured records, including JSONL for per-sample records. When useful, store large features, tensors, or raw arrays in a separate directory such as `outputs/<experiment>/features/`, in a format native to the data. Have downstream analyses read them by path so they can reuse the data with different analysis parameters.
-- When the user explicitly invokes `$occam-code-skill`, apply `$cube-plot-style` to every new or revised figure in that task. Read the installed plotting skill at `../cube-plot-style/SKILL.md` on the Mac and consult its style guide before plotting. If this research skill was selected automatically, follow the plotting skill's explicit-invocation policy. The [Cube Plot Style repository](https://github.com/BlkMagicX/cube-plot-skill) contains the published guide.
+- In a Forceps workspace or when the user explicitly invokes `$occam-code-skill`, apply `$cube-plot-style` to every new or revised figure in that task. Read the installed plotting skill at `../cube-plot-style/SKILL.md` on the Mac and consult its style guide before plotting. Outside Forceps, if this research skill was selected automatically, follow the plotting skill's explicit-invocation policy. The [Cube Plot Style repository](https://github.com/BlkMagicX/cube-plot-skill) contains the published guide.
 - Export new and revised figures as PDF only by default. If the user explicitly requests other formats, export exactly the requested set. Redraw from saved data for presentation changes. When samples, methods, or scoring inputs change, recompute only the affected results.
 - Do not write or run smoke tests. Do not add SHA-256, other hashes, checksums, or fingerprint inventories to experiments, archiving, or reuse. When a calculation needs verification, compare a specific value or output with a known expectation.
 - Write or generate an experiment report only with the user's explicit permission. Save data and artifacts during normal runs. Distinguish new measurements, reused results, and illustrative data. Never present a target value from a paper as a measured result.
