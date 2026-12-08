@@ -27,7 +27,7 @@ python3 /path/to/layout.py --root . extend features ablation --condition baselin
 python3 /path/to/layout.py --root . audit
 ```
 
-With an active `$lonkey` session, use `layout` on its pinned server and workspace to run this helper remotely. For figures in this task, use the same session and its `plot` command with the project interpreter.
+With an active `$forceps` session, use `layout` on its pinned server and workspace to run this helper remotely. For figures in this task, use the same session and its `plot` command with the project interpreter.
 
 Use `method NAME` for shared code, `experiment NAME` for an experiment, `output NAME` for results, and `features NAME` for reusable arrays. The two output areas accept an optional model or condition. Use `data` and `configs` only as needed.
 
