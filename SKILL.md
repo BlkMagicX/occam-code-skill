@@ -17,6 +17,20 @@ Keep these instructions and all future updates to the skill in English.
 - Put project input data in `data/` when the project has such inputs. Use `configs/` only when there are multiple model or evaluation configurations. Run experiments from the project root with a module entry point such as `python -m experiments.<experiment>` or by running a standalone experiment script directly.
 - Create or update a README at any directory level only when the user explicitly requests it.
 
+## Extending and checking the layout
+
+Use the bundled [layout script](scripts/layout.py) with Python 3.7+ in the selected workspace. Run it when a concrete file or result needs a directory. Repeating an extension reuses the same directory. For SSH work, run the script on the remote Python interpreter. You can stream it over standard input to avoid copying it into the project.
+
+```sh
+python3 /path/to/layout.py --root . extend experiment ablation
+python3 /path/to/layout.py --root . extend features ablation --condition baseline
+python3 /path/to/layout.py --root . audit
+```
+
+Use `method NAME` for shared code, `experiment NAME` for an experiment, `output NAME` for results, and `features NAME` for reusable arrays. The two output areas accept an optional model or condition. Use `data` and `configs` only as needed.
+
+After changing the layout or generating new artifacts, run `audit` in the project root. It lists candidate paths and reasons, including caches, editor backups, OS metadata, and additional image formats alongside a same-stem PDF in `outputs/`. Review the findings against the task before proposing cleanup. Names alone cannot establish whether research code or data is unused. The audit is read-only and prints its findings to the terminal. Exit codes are 0 for no candidates, 1 for candidates, and 2 for an error.
+
 ## Results and reuse
 
 - Write results to `outputs/<experiment>/`. Add subdirectories only for models or conditions that the experiment actually compares. Retain the records behind each summary, along with the sample details, conditions, and evaluation criteria needed to interpret them.
